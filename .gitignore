@@ -1,0 +1,13 @@
+dist/
+__pycache__/
+*.pyc
+*.log
+.env
+*.key
+*.pem
+*.keystore
+/local/
+.DS_Store
+.idea/
+node_modules/
+.upstream/

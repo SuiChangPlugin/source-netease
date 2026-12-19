@@ -1,0 +1,21 @@
+{
+  "netease": {
+    "global": "NetEaseVendor",
+    "license": "MIT",
+    "files": [
+      "LICENSE",
+      "util/crypto.js",
+      "module/user_account.js",
+      "module/song_detail.js",
+      "module/playlist_detail.js",
+      "module/user_playlist.js",
+      "module/lyric_new.js",
+      "module/song_url.js",
+      "module/song_download_url_v1.js",
+      "module/song_url_v1.js",
+      "module/cloudsearch.js"
+    ],
+    "url": "https://registry.npmjs.org/NeteaseCloudMusicApi/-/NeteaseCloudMusicApi-4.34.1.tgz",
+    "integrity": "sha512-5NfaQnydxsDCySKjU8fAGFxZuNVLyh9su2aqT7PTNDjuz7/8OjCwJJ/XGptWbPRTBQrpnUaqcPKYkewxTVguAg=="
+  }
+}

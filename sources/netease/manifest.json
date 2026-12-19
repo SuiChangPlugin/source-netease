@@ -1,0 +1,28 @@
+{
+  "sdk": 1,
+  "id": "netease",
+  "formats": ["ncm"],
+  "version": 8,
+  "name": "网易云音乐",
+  "description": "分享单曲和歌单、搜索歌曲、获取逐字歌词与封面。从网易云音乐官网首页点击「登录」，优先请求 320 kbps 档，按可用音质和账号权限获取完整音轨，自动识别标准 NCM 文件。",
+  "author": "匿名用户",
+  "capabilities": ["audio", "original", "lyrics", "art", "playlist", "search", "login", "lists", "guests", "decode"],
+  "hosts": ["music.163.com", "163cn.tv"],
+  "domains": ["music.163.com", "163cn.tv", "music.126.net"],
+  "loginUrl": "https://music.163.com/",
+  "loginDomains": [
+    "music.163.com", "music.126.net", "reg.163.com", "passport.163.com", "passport.126.com",
+    "dun.163.com", "dun.163yun.com", "acstatic-dun.126.net", "cstaticdun.126.net", "cstatic.126.net",
+    "urswebzj.nosdn.127.net",
+    "graph.qq.com", "ptlogin2.qq.com", "weixin.qq.com", "wx.qq.com", "aq.qq.com",
+    "captcha.qq.com", "captcha.qcloud.com", "connect.qq.com", "gtimg.com", "gtimg.cn", "qlogo.cn"
+  ],
+  "sessionDomains": ["music.163.com"],
+  "csrfKey": "__csrf",
+  "sessionExtras": ["NMTID"],
+  "sessionKeys": ["MUSIC_U"],
+  "routes": [
+    {"domain":"music.163.com","segments":["song","songlist","playlist"]},
+    {"domain":"163cn.tv","short":true}
+  ]
+}

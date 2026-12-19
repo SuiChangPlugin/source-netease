@@ -1,0 +1,80 @@
+name: Publish plugin
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: publish-market
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build the package and SDK 1 catalog
+        run: python3 tools/build_market.py
+      - name: Publish the catalog and package together
+        id: market
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=refs/heads/suichang-market
+          version=$(jq -er '.entries[0].version' dist/catalog.json)
+          package=$(jq -er '.entries[0].file' dist/catalog.json)
+          [[ "$package" =~ ^[a-z0-9][a-z0-9_-]+\.(lvplugin|lvstyle)$ ]]
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "package=$package" >> "$GITHUB_OUTPUT"
+
+          # Never replace a published version with different bytes.
+          previous=$(git ls-remote --refs origin "$branch")
+          parents=()
+          if [[ -n "$previous" ]]; then
+            git fetch --no-tags --depth=1 origin "$branch"
+            parent=$(git rev-parse FETCH_HEAD)
+            git show "$parent:catalog.json" > "$RUNNER_TEMP/previous.json"
+            old=$(jq -er '.entries[0].version | numbers' "$RUNNER_TEMP/previous.json")
+            [[ "$old" =~ ^[1-9][0-9]*$ ]]
+            [[ "$(jq -er '.entries[0].file' "$RUNNER_TEMP/previous.json")" == "$package" ]]
+            if (( version == old )) && cmp -s dist/catalog.json "$RUNNER_TEMP/previous.json" &&
+               git show "$parent:$package" | cmp -s - "dist/$package"; then
+              target=$(git show -s --format=%b "$parent")
+              [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+              echo "target=$target" >> "$GITHUB_OUTPUT"
+              echo "Already published v$version"
+              exit 0
+            fi
+            if (( version <= old )); then
+              echo "::error::Increment version above $old before publishing changes."
+              exit 1
+            fi
+            parents=(-p "$parent")
+          fi
+
+          # A separate tree keeps source files and the checkout credentials out of the market.
+          tree=$(for file in catalog.json "$package"; do
+            printf '100644 blob %s\t%s\n' "$(git hash-object -w --no-filters "dist/$file")" "$file"
+          done | git mktree)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Publish v$version" -m "$GITHUB_SHA")
+          echo "target=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          git push origin "$commit:$branch"
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ steps.market.outputs.target }}
+          TAG: ${{ steps.market.outputs.tag }}
+          PACKAGE: ${{ steps.market.outputs.package }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$TARGET" --title "$TAG" \
+              --notes "SHA-256: $(sha256sum "dist/$PACKAGE" | cut -d ' ' -f1)" \
+              dist/catalog.json "dist/$PACKAGE"
+          fi

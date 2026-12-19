@@ -1,0 +1,14 @@
+{
+  "name": "suichang-plugin-builder",
+  "private": true,
+  "version": "1.0.0",
+  "description": "随唱的独立插件构建工具。构建时提取已锁版本的接口模块，离线用户无需 Node.js。",
+  "scripts": {
+    "vendor": "python tools/upstream.py && node tools/bundle.mjs",
+    "release": "python tools/pack_plugin.py sources/netease"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "crypto-js": "4.2.0"
+  }
+}
