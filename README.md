@@ -1,20 +1,26 @@
-# 随唱 · 网易云音乐
+# 随唱音源插件 · 歌单导入与逐字歌词
 
-在仓库根目录使用 Python 3.10+ 运行 `python tools/pack_plugin.py sources/netease`，生成 `dist/netease.lvplugin`，可直接导入随唱。
+## 安装与更新
 
-仓库包含预构建的 vendor.js 和许可证。仅在需要重新构建上游模块时运行 `npm ci` 和 `npm run vendor`。
+在随唱的「插件市场 → 来源」粘贴本仓库的首页地址，核对发布者并添加。查看版本与权限后确认安装。后续可在「已安装」中点击「检查更新」。
 
-## 从 GitHub 安装
+手动安装时，从仓库的 Releases 页面下载 `.lvplugin` 文件并导入随唱。
 
-在随唱的「插件市场 → 来源」粘贴此公开仓库的首页地址，核对发布者并添加。确认安装前请检查版本与权限。后续可在「已安装」点击「检查更新」。
+## 本地构建
+
+在仓库根目录使用 Python 3.10 或更高版本运行以下命令。
+
+```sh
+python tools/build_market.py
+```
+
+安装包和市场清单 `catalog.json` 会写入 `dist/`。仓库已包含预构建的 `vendor.js` 和许可证。仅在需要重新构建上游模块时运行 `npm ci` 和 `npm run vendor`。
 
 ## 发布新版
 
-首推到 `main` 后，GitHub Actions 会生成 `suichang-market` 分支和 GitHub Release。仓库需允许 Actions 使用 `contents: write`，并允许其推送发布分支与创建版本标签。无需配置个人令牌。
+递增 `sources/` 下插件清单 `manifest.json` 的整数版本号 `version`，再推送到 `main`。GitHub Actions 会更新 `suichang-market` 分支并创建 GitHub Release。工作流需要 `contents: write` 权限，无需个人令牌。
 
-修改插件时递增 `sources/netease/manifest.json` 的 `version` 整数，再推送到 `main`。相同版本的文件不可替换。可在 Actions 中手动重新运行 Publish plugin 恢复中断的发布。请勿手动修改发布分支。
-
-本地使用 Python 3.10+ 运行 `python tools/build_market.py`，在 `dist/` 生成 `catalog.json` 和 `netease.lvplugin`。App 从发布分支读取这两个文件，Release 附件也可供手动下载。
+同一版本的文件不可替换。如发布中断，可在 Actions 中手动重新运行 Publish plugin。请勿手动修改发布分支。
 
 ## 许可证
 
