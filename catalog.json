@@ -1,0 +1,24 @@
+{
+  "sdk": 1,
+  "name": "网易云音乐",
+  "description": "分享单曲和歌单、搜索歌曲、获取逐字歌词与封面。从网易云音乐官网首页点击「登录」，优先请求 320 kbps 档，按可用音质和账号权限获取完整音轨，自动识别标准 NCM 文件。",
+  "entries": [
+    {
+      "id": "netease",
+      "name": "网易云音乐",
+      "author": "匿名用户",
+      "version": 8,
+      "kind": "source",
+      "description": "分享单曲和歌单、搜索歌曲、获取逐字歌词与封面。从网易云音乐官网首页点击「登录」，优先请求 320 kbps 档，按可用音质和账号权限获取完整音轨，自动识别标准 NCM 文件。",
+      "file": "netease.lvplugin",
+      "sha256": "c395d2678aab60a7b28a4e7aa43b6691bcba182b0af07084bf8d54bccef54ac2",
+      "size": 64478,
+      "mark": "NET",
+      "color": "FF9D72",
+      "tags": [
+        "音源"
+      ],
+      "changes": "发布第 8 版。"
+    }
+  ]
+}
